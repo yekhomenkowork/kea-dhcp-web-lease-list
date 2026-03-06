@@ -1,6 +1,5 @@
 FROM php:8.2-apache
 
-# 1. Встановлюємо системні залежності та драйвери для PostgreSQL
 RUN apt-get update && apt-get install -y \
     libpq-dev \
     krb5-user \
@@ -15,13 +14,11 @@ RUN echo "ServerName kea-viewer.example.local" > /etc/apache2/conf-available/ser
 
 RUN mkdir -p /etc/apache2/keytabs
 
-# Копіювання файлу keytab всередину образу
 COPY ./auth/http.keytab /etc/apache2/keytabs/http.keytab
 
 RUN chgrp www-data /etc/apache2/keytabs/http.keytab && \
     chmod 640 /etc/apache2/keytabs/http.keytab
 
-# Копіювання конфігу krb5.conf
 COPY ./auth/krb5.conf /etc/krb5.conf
 RUN chmod 644 /etc/krb5.conf
 

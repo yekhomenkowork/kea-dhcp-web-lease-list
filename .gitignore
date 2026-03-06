@@ -1,0 +1,4 @@
+auth/*
+!auth/krb5.conf.template
+.env*
+!.env.template

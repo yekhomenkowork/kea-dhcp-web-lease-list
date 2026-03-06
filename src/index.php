@@ -12,7 +12,8 @@
 <body>
 
 <?php
-date_default_timezone_set('Europe/Kyiv');
+$tz = getenv('TIMEZONE') ?: 'Europe/Kyiv';
+date_default_timezone_set($tz);
 ?>
 
 <div class="container">
@@ -81,7 +82,7 @@ date_default_timezone_set('Europe/Kyiv');
 
             try {
                 $pdo = new PDO($dsn, $user, $pass, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-                $pdo->exec("SET TIME ZONE 'Europe/Kyiv'");
+                $pdo->exec("SET TIME ZONE " . $pdo->quote($tz));
 
                 $sql = "
                     SELECT 
