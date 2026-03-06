@@ -1,0 +1,14 @@
+[libdefaults]
+    default_realm = YOURDOMAIN.LOCAL
+    dns_lookup_realm = false
+    dns_lookup_kdc = true
+
+[realms]
+    YOURDOMAIN.LOCAL = {
+        kdc = dc01.yourdomain.local
+        admin_server = dc01.yourdomain.local
+    }
+
+[domain_realm]
+    .yourdomain.local = YOURDOMAIN.LOCAL
+    yourdomain.local = YOURDOMAIN.LOCAL

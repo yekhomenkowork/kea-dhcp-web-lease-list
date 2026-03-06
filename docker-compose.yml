@@ -1,0 +1,27 @@
+networks:
+  kea_viewer_net:
+    driver: bridge
+
+services:
+  kea-php-lease:
+    build: .
+    image: kea-viewer-app  
+    container_name: kea_viewer
+    restart: unless-stopped
+    hostname: kea-viewer 
+    domainname: example.local
+    env_file:
+      - .env
+    ports:
+      - "${APP_PORT:-8080}:80"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+

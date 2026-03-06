@@ -1,0 +1,242 @@
+/* === ЗАГАЛЬНІ СТИЛІ === */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f4f9;
+    padding: 15px;
+    color: #333;
+    font-size: 15px;
+}
+
+input,
+select,
+button,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: #333;
+}
+
+.container {
+    max-width: 98%;
+    margin: 0 auto;
+    background: #fff;
+    padding: 15px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+}
+
+/* === HEADER === */
+.header-row {
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+    /* Тонша, світліша лінія */
+    padding-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+h2 {
+    color: #0056b3;
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-info {
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #f5f7fa;
+    padding: 6px 15px;
+    border-radius: 20px;
+}
+
+.user-info .icon {
+    color: #0056b3;
+}
+
+/* === UNIFIED TOOLBAR (ЄДИНА ПАНЕЛЬ) === */
+.toolbar {
+    margin-bottom: 0;
+    /* Відступ прибрали, бо він буде у таблиці */
+    padding: 10px;
+    background-color: #f8fbff;
+    border-radius: 8px 8px 0 0;
+    /* Закруглення тільки зверху */
+    border: 1px solid #dae8f5;
+    border-bottom: none;
+    /* Знизу з'єднується з таблицею */
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    /* Дозволяє перенос на мобільних */
+    gap: 15px;
+}
+
+/* Групи елементів всередині тулбару */
+.toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Цей клас штовхає все, що після нього, вправо */
+.spacer {
+    margin-left: auto;
+}
+
+.toolbar label {
+    font-weight: 600;
+    color: #555;
+    font-size: 14px;
+}
+
+/* Стилізація полів */
+select,
+input[type="text"] {
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: 1px solid #ced4da;
+    background-color: #fff;
+    transition: border-color 0.2s;
+}
+
+select:focus,
+input[type="text"]:focus {
+    outline: none;
+    border-color: #0056b3;
+    box-shadow: 0 0 0 2px rgba(0, 86, 179, 0.1);
+}
+
+/* Оптимізація ширини полів */
+#subnetFilterContainer select {
+    min-width: 180px;
+}
+
+#globalSearch {
+    width: 200px;
+}
+
+/* Стиль для "Показати записи" (DataTables) */
+.dataTables_length {
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    color: #555;
+}
+
+.dataTables_length select {
+    margin: 0 5px;
+    padding: 4px 8px;
+    min-width: auto;
+}
+
+/* Блок Часу */
+.meta-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #666;
+    font-size: 14px;
+    background: #fff;
+    padding: 4px 4px 4px 12px;
+    border-radius: 30px;
+    border: 1px solid #e0e0e0;
+}
+
+/* Кнопка оновлення */
+.refresh-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #0056b3;
+    width: 28px;
+    height: 28px;
+    /* Трохи компактніша */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+    padding: 0;
+}
+
+.refresh-btn:hover {
+    background-color: #eef7ff;
+    color: #003f8a;
+}
+
+/* Іконки */
+.icon {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+    display: inline-block;
+}
+
+.refresh-btn .icon {
+    width: 14px;
+    height: 14px;
+}
+
+/* === ТАБЛИЦЯ === */
+table.dataTable {
+    width: 100% !important;
+    margin-top: 0 !important;
+    border-collapse: collapse;
+    border: 1px solid #dae8f5;
+    border-top: none;
+    /* Прибираємо подвійну лінію з тулбаром */
+}
+
+table.dataTable thead th {
+    background-color: #0056b3 !important;
+    color: white !important;
+    padding: 12px;
+    border: 1px solid #004494;
+    font-size: 14px;
+}
+
+table.dataTable tbody td {
+    border: 1px solid #e9ecef;
+    padding: 8px 12px;
+    vertical-align: middle;
+    font-size: 15px;
+}
+
+table.dataTable tbody tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+table.dataTable tbody tr:nth-child(even) {
+    background-color: #f8fbff;
+}
+
+table.dataTable tbody tr:hover {
+    background-color: #e2f0ff !important;
+    cursor: pointer;
+}
+
+.state-active {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.state-expired {
+    color: #dc3545;
+    font-weight: 500;
+}
+
+.dataTables_filter {
+    display: none;
+}
