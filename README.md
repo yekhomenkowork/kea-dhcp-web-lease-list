@@ -4,7 +4,7 @@
 [![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white)](#)
 [![PostgreSQL](https://img.shields.io/badge/postgresql-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white)](#)
 
-> Цей проєкт — це легкий веб-інтерфейс, який дозволяє зручно переглядати активні оренди (leases) IP-адрес вашого **Kea DHCP** сервера. Він створювався з думкою про корпоративні мережі: дані беруться безпосередньо з PostgreSQL, а для доступу налаштована прозора авторизація (Single Sign-On) через **Kerberos** та **Active Directory**.
+> Цей проєкт - це легкий веб-інтерфейс, який дозволяє зручно переглядати активні оренди (leases) IP-адрес вашого **Kea DHCP** сервера. Він створювався з думкою про корпоративні мережі: дані беруться безпосередньо з PostgreSQL, а для доступу налаштована прозора авторизація (Single Sign-On) через **Kerberos** та **Active Directory**.
 
 ---
 
@@ -32,7 +32,7 @@
 ### 1. Завантаження коду
 Клонуємо репозиторій на сервер:
 ```bash
-git clone [https://github.com/YeKhomenko/kea-dhcp-viewer.git](https://github.com/YeKhomenko/kea-dhcp-viewer.git)
+git clone https://github.com/yekhomenkowork/kea-dhcp-web-lease-list.git
 cd kea-dhcp-viewer
 ```
 
